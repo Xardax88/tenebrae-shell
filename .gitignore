@@ -1,0 +1,31 @@
+# Ignored files for Tenebrae QuickShell project
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# IDE/Editor specific files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+
+# Build artifacts and cache
+build/
+dist/
+*.qmlc # Compiled QML files, if any
+*.qm # Compiled translations, if any
+
+# User-specific data
+wallpaper-selection.json
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*~
+# Node.js dependencies (if any)
+node_modules/
