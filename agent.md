@@ -6,9 +6,11 @@ Shell modular en Quickshell para Hyprland con widgets de:
 - clipboard con historial real
 - emoji picker para copiar/pegar rapido
 
-## Objetivos de mantenimiento
-- Mantener cambios pequenos y localizados.
-- No romper el flujo actual de aplicacion por monitor.
+## Objetivos de Mantenimiento y Mejora
+- Mantener cambios pequeños y localizados.
+- Implementar mejoras progresivas para mejorar la usabilidad.
+- No romper el flujo actual de aplicación por monitor.
+- Optimizar el rendimiento de los widgets para una experiencia más fluida.
 - Priorizar estabilidad sobre refactors agresivos.
 - Validar siempre errores QML despues de editar.
 
@@ -27,13 +29,14 @@ Shell modular en Quickshell para Hyprland con widgets de:
 - `config.js`: configuracion por secciones (`general`, `panel`, `widgets`, `data`).
 - `wallpaper-selection.json`: estado persistente por monitor.
 
-## Reglas funcionales clave
+## Reglas Funcionales y Convenciones Clave
 - El estado persistente preferido es `byMonitor`:
   - `byMonitor.<monitor>.wallpaper`
   - `byMonitor.<monitor>.type`
 - Mantener compatibilidad con formato legacy (single monitor) al leer JSON.
 - Al aplicar un wallpaper por monitor se debe detener solo la instancia de ese monitor.
-- Evitar `killall` global para no afectar otros monitores.
+- Evitar el uso de `killall` global para no afectar otros monitores.
+- Documentar todos los cambios en la versión actual del proyecto.
 - En clipboard, refrescar historial solo al abrir el panel (no polling continuo).
 
 ## Backends por tipo
@@ -56,16 +59,18 @@ Shell modular en Quickshell para Hyprland con widgets de:
 - Usar tipografia desde `general.fontFamily` y tamanos configurables por widget.
 - Mantener la sombra del panel configurable via `panel.shadow*`.
 
-## Checklist antes de cerrar cambios
+## Checklist y Pruebas Antes de Cerrar Cambios
 1. Verificar que no haya errores en `shell.qml` y `widgets/WallpaperSelectorWidget.qml`.
 2. Confirmar que cambiar de tipo mata/reemplaza correctamente por monitor.
 3. Confirmar que el check de aplicado coincide con `wallpaper-selection.json`.
 4. Confirmar que la restauracion al inicio aplica por monitor.
 5. Confirmar que `clipboardPanel` abre, carga historial y pega al seleccionar item.
-6. Confirmar que `emojiPanel` abre, permite scroll y pega/copia al click.
-7. Confirmar que click fuera del panel cierra sin bloquear input en escritorio.
+6. Confirmar que `emojiPanel` abre, permite desplazamiento y copia/pega con un clic.
+7. Confirmar que hacer clic fuera del panel lo cierra sin bloquear la entrada en el escritorio.
+- Verificar que los widgets no interfieran con las acciones del usuario durante su uso.
 
 ## Siguientes pasos recomendados
+- Implementar una barra de sistema con hora, control de workspaces, volumen, red, wifi y bluetooth, y un systray.
 - Crear un contenedor para registrar multiples widgets desde `shell.qml`.
 - Separar IPC en componente/modulo dedicado del selector.
 - Hacer configurable `fps` y timeouts desde `config.js`.

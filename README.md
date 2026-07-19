@@ -23,6 +23,7 @@ Un Shell modular en Quickshell para Hyprland.
 > Este shell esta pensado para usarse en Hyperland 0.55. Si no tienes esta vercion el mismo podria funcionar mal.
 
 ## Tabla de Contenidos
+
 - [Tenebrae QuickShell](#tenebrae-quickshell)
   - [Tabla de Contenidos](#tabla-de-contenidos)
   - [Características](#características)
@@ -36,7 +37,6 @@ Un Shell modular en Quickshell para Hyprland.
     - [Compatibilidad](#compatibilidad)
   - [Instalación](#instalación)
   - [Troubleshooting](#troubleshooting)
-  - [Autor](#autor)
   - [Licencia](#licencia)
 
 ---
@@ -44,6 +44,7 @@ Un Shell modular en Quickshell para Hyprland.
 <div align="center">
 
 ## Características
+
 </div>
 
 - Carrusel de sellccion de wallpapers:
@@ -65,9 +66,11 @@ Un Shell modular en Quickshell para Hyprland.
 <div align="center">
 
 ## Modo de uso
+
 </div>
 
 - Agrega el shell al inicio del sistema en el `hyprland.lua`
+
 ```lua
 -- hyprland.lua
 hl.on("hyprland.start", function()
@@ -76,6 +79,7 @@ end)
 ```
 
 - Luego agrega los binds
+
 ```lua
 -- hyprland.lua
 hl.bind(
@@ -90,15 +94,18 @@ hl.bind(
 ```
 
 - Adicioanl: Si aun no lo has hecho, no olvides agregar la configuracion de trasparecia y de blur al `hyprland.lua`
+
 ```lua
 -- hyprland.lua
 hl.layer_rule({
-	match = { namespace = "quickshell" },
-	ignore_alpha = 0.5,
-	blur = true, -- Opcional, si se desea aplicar el efecto de desenfoque.
+  match = { namespace = "quickshell" },
+  ignore_alpha = 0.5,
+  blur = true, -- Opcional, si se desea aplicar el efecto de desenfoque.
 })
 ```
+
 ### Flujo del Selector de Wallpapers
+
 1. Abrir panel con IPC `wallpaperPanel`.
 2. El usuario selecciona un wallpaper en el carrusel.
 3. Se guarda la selección en `wallpaper-selection.json`.
@@ -106,12 +113,14 @@ hl.layer_rule({
 5. Al iniciar, el widget restaura las selecciones guardadas por monitor.
 
 ### Flujo del clipboard
+
 1. Abrir panel con IPC `clipboardPanel`.
 2. El widget refresca historial una vez al abrir.
 3. Si una entrada es imagen, genera preview en cache.
 4. Al click en una fila:
-  - decodifica y copia al clipboard
-  - intenta pegar automáticamente si `wtype` está disponible
+
+   - Decodifica y copia al clipboard
+   - Intenta pegar automáticamente si `wtype` está disponible
 
 ### Comandos IPC
 
@@ -130,6 +139,7 @@ hl.layer_rule({
 <div align="center">
 
 ## Configuración
+
 </div>
 
 La configuracion vive en `config.js` y se divide en bloques:
@@ -164,6 +174,7 @@ La configuracion vive en `config.js` y se divide en bloques:
 <div align="center">
 
 ## Pre Requisitos
+
 </div>
 
 ### Dependencias del sistema
@@ -186,6 +197,7 @@ Asegúrate de tener instalados los siguientes paquetes en tu sistema:
   - `file` (para la detección de tipos MIME)
 
 ### Compatibilidad
+
 - **Entorno objetivo**: Wayland + Hyprland.
 - El selector de wallpapers funciona con múltiples monitores.
 - El widget de clipboard usa `cliphist`; si no está disponible, no mostrará historial.
@@ -196,21 +208,25 @@ Asegúrate de tener instalados los siguientes paquetes en tu sistema:
 <div align="center">
 
 ## Instalación
+
 </div>
 
 1. Clona este repositorio en tu directorio de configuración de `quickshell`:
-   ```sh
-   git clone https://github.com/Xardax88/Tenebrae-shell.git ~/.config/quickshell/tenebrae-shell
-   ```
-2. Asegúrate de que todas las [dependencias](#dependencias-del-sistema) estén instaladas.
-3. Configura `hyprland` para lanzar el shell y manejar los atajos de teclado como se indica en la sección [Modo de uso](#modo-de-uso).
-4. Personaliza el archivo `config.js` según tus preferencias.
+
+```sh
+git clone https://github.com/Xardax88/Tenebrae-shell.git ~/.config/quickshell/tenebrae-shell
+```
+
+1. Asegúrate de que todas las [dependencias](#dependencias-del-sistema) estén instaladas.
+2. Configura `hyprland` para lanzar el shell y manejar los atajos de teclado como se indica en la sección [Modo de uso](#modo-de-uso).
+3. Personaliza el archivo `config.js` según tus preferencias.
 
 ---
 
 <div align="center">
 
 ## Troubleshooting
+
 </div>
 
 - **El panel de clipboard aparece vacío**:
@@ -232,6 +248,7 @@ Asegúrate de tener instalados los siguientes paquetes en tu sistema:
 <div align="center">
 
 ## Formato de persistencia de los wallpapers
+
 </div>
 
 ```json
@@ -250,6 +267,7 @@ Asegúrate de tener instalados los siguientes paquetes en tu sistema:
 <div align="center">
 
 ## Licencia
+
 </div>
 
 - Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo `LICENSE` para más detalles.

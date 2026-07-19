@@ -24,10 +24,13 @@ function buildStopAnimatedWallpaperCommand(monitorName) {
 function buildApplyVideoCommand(monitorName, path) {
     const monitorArg = shellQuote(monitorName)
     const wallpaperArg = shellQuote(path)
-    const mpvOptions = shellQuote("loop --no-keepaspect-window --video-unscaled=no --panscan=1.0")
+    // const mpvOptions = shellQuote("hwdec=vaapi-copy vaapi-device=/dev/dri/renderD129 vo=gpu-next loop --no-keepaspect-window --video-unscaled=no --panscan=1.0")
+    // const mpvOptions = shellQuote("loop --no-keepaspect-window --video-unscaled=no --panscan=1.0")
+    const mpvOptions = shellQuote("loop --no-keepaspect-window")
 
     let cmd = "command -v mpvpaper >/dev/null 2>&1 || exit 127"
     cmd += " ; " + buildStopAnimatedWallpaperCommand(monitorName)
+    //cmd += " ; LIBVA_DRIVER_NAME=radeonsi mpvpaper -o " + mpvOptions + " " + monitorArg + " " + wallpaperArg
     cmd += " ; mpvpaper -o " + mpvOptions + " " + monitorArg + " " + wallpaperArg
     return cmd
 }
